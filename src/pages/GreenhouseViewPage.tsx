@@ -8,6 +8,7 @@ import SensorCard from "@/components/greenhouse/SensorCard";
 import DeviceCard from "@/components/greenhouse/DeviceCard";
 import GreenhouseSubnav from "@/components/greenhouse/GreenhouseSubnav";
 import PlantPanel from "@/components/greenhouse/PlantPanel";
+import VisionStatus from "@/components/VisionStatus";
 import { Button } from "@/components/ui/button";
 import { useTranslation } from "react-i18next";
 import { toast } from "sonner";
@@ -139,6 +140,13 @@ const GreenhouseViewPage: React.FC = () => {
                   <SensorCard sensor={sensor} greenhouseId={greenhouse.id} />
                 </motion.div>
               ))}
+              <motion.div
+                initial={{ opacity: 0, y: 20 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ delay: 0.2 + greenhouse.sensors.length * 0.05 }}
+              >
+                <VisionStatus greenhouseId={greenhouse.id} />
+              </motion.div>
             </div>
           </motion.section>
 

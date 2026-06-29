@@ -249,18 +249,18 @@ function mapGreenhouse(
       name: "LED Grow Light",
       type: "led",
       isOn:
-        greenhouse.stats.led === null || greenhouse.stats.led === undefined
+        greenhouse.stats.fan === null || greenhouse.stats.fan === undefined
           ? null
-          : greenhouse.stats.led,
+          : greenhouse.stats.fan,
     },
     {
       id: "fan",
       name: "Ventilation Fan",
       type: "fan",
       isOn:
-        greenhouse.stats.fan === null || greenhouse.stats.fan === undefined
+        greenhouse.stats.led === null || greenhouse.stats.led === undefined
           ? null
-          : greenhouse.stats.fan,
+          : greenhouse.stats.led,
     },
   ];
 
@@ -532,8 +532,10 @@ export const GreenhouseProvider: React.FC<{ children: ReactNode }> = ({
     }
 
     const nextState = device.isOn ? "off" : "on";
+    // Physical wiring swap: LED relay is on FAN pin and vice versa
+    const apiDeviceName = deviceName === "led" ? "fan" : deviceName === "fan" ? "led" : deviceName;
     await apiFetch(
-      `/greenhouses/${greenhouseId}/devices/${deviceName}/switch/${nextState}`,
+      `/greenhouses/${greenhouseId}/devices/${apiDeviceName}/switch/${nextState}`,
       {
         method: "POST",
       },
